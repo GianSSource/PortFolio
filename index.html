@@ -455,7 +455,15 @@
           </div>
 
           <div class="lg:col-span-7">
-            <form id="contact-form" class="surface-card p-6 sm:p-8 space-y-4" novalidate>
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST"
+              class="surface-card p-6 sm:p-8 space-y-4" novalidate>
+              <!-- Web3Forms Configuration -->
+              <input type="hidden" name="access_key" value="6f3c3ebb-e73c-430e-8698-4ade2dca5dcb" />
+              <input type="hidden" name="subject" value="Nuevo mensaje desde tu Portfolio — Gian" />
+              <input type="hidden" name="from_name" value="Portfolio Gian" />
+              <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off"
+                aria-hidden="true" />
+
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div class="space-y-1.5">
                   <label for="contact-name" class="form-label">Nombre</label>
@@ -479,7 +487,7 @@
                 <p id="form-status" class="text-xs font-mono text-muted-copy" aria-live="polite">
                   // respuesta habitual en &lt; 24h
                 </p>
-                <button type="submit" class="btn-primary">Enviar mensaje</button>
+                <button id="contact-submit-btn" type="submit" class="btn-primary">Enviar mensaje</button>
               </div>
             </form>
           </div>

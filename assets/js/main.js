@@ -203,25 +203,88 @@ function initCopyEmail() {
 function initContactForm() {
   const form = document.getElementById('contact-form');
   const statusEl = document.getElementById('form-status');
+  const submitBtn = document.getElementById('contact-submit-btn');
 
   if (!form || !statusEl) return;
 
-  form.addEventListener('submit', (event) => {
+  const setStatus = (text, tone) => {
+    const toneClasses = {
+      neutral: 'text-xs font-mono text-muted-copy',
+      error: 'text-xs font-mono text-rose-500',
+      success: 'text-xs font-mono text-emerald-500',
+    };
+    statusEl.textContent = text;
+    statusEl.className = toneClasses[tone] || toneClasses.neutral;
+  };
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+
+    const botcheck = form.elements.namedItem('botcheck');
+    if (botcheck && botcheck.checked) return;
 
     const name = form.elements.namedItem('name')?.value.trim();
     const email = form.elements.namedItem('email')?.value.trim();
     const message = form.elements.namedItem('message')?.value.trim();
+    const accessKey = form.elements.namedItem('access_key')?.value.trim();
+    const subject = form.elements.namedItem('subject')?.value.trim();
+    const fromName = form.elements.namedItem('from_name')?.value.trim();
 
     if (!name || !email || !message) {
-      statusEl.textContent = '> Completa todos los campos antes de enviar.';
-      statusEl.className = 'text-xs font-mono text-rose-500';
+      setStatus('> Completa todos los campos antes de enviar.', 'error');
       return;
     }
 
-    statusEl.textContent = `> Mensaje listo para ${name}. ¡Gracias por contactar!`;
-    statusEl.className = 'text-xs font-mono text-emerald-500';
-    form.reset();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      setStatus('> Ingresa un correo electrónico válido.', 'error');
+      return;
+    }
+
+    if (!accessKey || accessKey.startsWith('REEMPLAZA_')) {
+      setStatus('> Configura tu access_key de Web3Forms en index.html para habilitar el envío.', 'error');
+      return;
+    }
+
+    const defaultBtnText = submitBtn ? submitBtn.textContent : 'Enviar mensaje';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+    }
+    setStatus('> Enviando mensaje...', 'neutral');
+
+    try {
+      const response = await fetch(form.action || 'https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: subject || 'Nuevo mensaje desde tu Portfolio',
+          from_name: fromName || 'Portfolio',
+          name,
+          email,
+          message,
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Error al enviar el formulario');
+      }
+
+      setStatus(`> Mensaje enviado correctamente. ¡Gracias, ${name}!`, 'success');
+      form.reset();
+    } catch {
+      setStatus('> No se pudo enviar. Inténtalo de nuevo o escribe a giansacco.dev@gmail.com.', 'error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnText;
+      }
+    }
   });
 }
 
