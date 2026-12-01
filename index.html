@@ -11,11 +11,11 @@
   <!-- External Pre-Paint Theme Loader -->
   <script src="assets/js/theme-init.js"></script>
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <!-- Tailwind CSS Play CDN & External Config -->
@@ -28,500 +28,477 @@
   <script src="assets/js/main.js" defer></script>
 </head>
 
-<body class="font-sans antialiased selection:bg-sky-500/20 selection:text-sky-700 dark:selection:text-sky-300">
+<body class="font-sans antialiased">
 
-  <!-- Background Ambient Layers -->
-  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
-    <div class="absolute inset-0 bg-dev-grid"></div>
-    <div class="absolute inset-0 hero-glow"></div>
+  <!-- Subtle Architectural Grid -->
+  <div class="fixed inset-0 -z-10 pointer-events-none bg-dev-grid" aria-hidden="true"></div>
+
+  <!-- Left Vertical Rail (Desktop) -->
+  <aside
+    class="side-rail fixed inset-y-0 left-0 z-40 hidden md:flex w-[72px] flex-col items-center justify-between py-7"
+    aria-label="Barra lateral de navegación y redes">
+    <!-- Drawer Trigger -->
+    <button type="button" data-drawer-toggle aria-expanded="false" aria-controls="nav-drawer"
+      aria-label="Abrir menú de navegación" class="p-2 text-neutral-400 accent-icon-btn focus:outline-none">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <!-- Vertical Rotated Labels & Dynamic Section Counter -->
+    <div class="flex flex-col items-center gap-10">
+      <span class="vertical-label">FULL STACK DEV</span>
+      <span id="rail-section-index" class="vertical-label font-mono">01 / 05</span>
+    </div>
+
+    <!-- Bottom Social Stack -->
+    <div class="flex flex-col items-center gap-5">
+      <a href="https://github.com/GianSSource" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Gian"
+        class="rail-social-link">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z">
+          </path>
+        </svg>
+      </a>
+      <a href="https://www.linkedin.com/in/gianssource/
+" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Gian" class="rail-social-link">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z">
+          </path>
+        </svg>
+      </a>
+      <a href="mailto:giansacco.dev@gmail.com" aria-label="Enviar correo a Gian" class="rail-social-link">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="1"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Navigation Drawer Overlay -->
+  <div id="nav-drawer"
+    class="hidden fixed inset-0 z-50 bg-neutral-950/90 backdrop-blur-sm flex items-center justify-center p-6"
+    role="dialog" aria-modal="true" aria-label="Menú completo">
+    <button id="drawer-close-btn" type="button" aria-label="Cerrar menú"
+      class="absolute top-6 right-6 p-2 text-neutral-300 accent-icon-btn">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="square" d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+
+    <nav class="flex flex-col items-center gap-6 text-center" aria-label="Navegación en menú">
+      <a href="#hero" class="text-2xl sm:text-3xl font-semibold tracking-tight drawer-link">01. Inicio</a>
+      <a href="#sobre-mi" class="text-2xl sm:text-3xl font-semibold tracking-tight drawer-link">02. Sobre mí</a>
+      <a href="#stack" class="text-2xl sm:text-3xl font-semibold tracking-tight drawer-link">03. Stack</a>
+      <a href="#proyectos" class="text-2xl sm:text-3xl font-semibold tracking-tight drawer-link">04. Proyectos</a>
+      <a href="#contacto" class="text-2xl sm:text-3xl font-semibold tracking-tight drawer-link">05. Contacto</a>
+    </nav>
   </div>
 
-  <!-- Header / Navbar -->
-  <header
-    class="sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8"
-      aria-label="Navegación principal">
-      <a href="#hero"
-        class="group inline-flex items-center gap-1.5 font-mono text-base font-semibold tracking-tight text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-md px-1">
-        <span
-          class="text-sky-600 dark:text-sky-400 transition-transform duration-200 group-hover:-translate-x-0.5">&lt;</span>
-        <span>gian.dev</span>
-        <span
-          class="text-sky-600 dark:text-sky-400 transition-transform duration-200 group-hover:translate-x-0.5">/&gt;</span>
-      </a>
+  <!-- Main Editorial Canvas -->
+  <div class="md:pl-[72px]">
+    <!-- Top Editorial Header -->
+    <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-7 sm:px-10 lg:px-14">
+      <div class="flex items-center gap-4">
+        <button type="button" data-drawer-toggle aria-expanded="false" aria-controls="nav-drawer"
+          aria-label="Abrir menú" class="md:hidden p-1.5 text-current">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            aria-hidden="true">
+            <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
 
-      <!-- Desktop Links -->
-      <div class="hidden md:flex items-center gap-1">
-        <a href="#sobre-mi" class="nav-link">Sobre mí</a>
-        <a href="#stack" class="nav-link">Stack</a>
-        <a href="#proyectos" class="nav-link">Proyectos</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
+        <!-- Minimalist Monogram -->
+        <a href="#hero"
+          class="inline-flex items-center gap-2 font-mono text-lg font-bold tracking-tight accent-icon-btn focus:outline-none"
+          aria-label="Inicio Gian Dev">
+          <span>&lt;G/&gt;</span>
+        </a>
       </div>
 
-      <!-- Right Controls -->
-      <div class="flex items-center gap-2.5">
-        <div
-          class="hidden lg:inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 px-3 py-1 font-mono text-xs text-slate-600 dark:text-slate-400"
-          title="Estado actual del repositorio">
-          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
-          <span>git:main</span>
-        </div>
+      <!-- Minimalist Top Links + Theme Switcher -->
+      <div class="flex items-center gap-5 sm:gap-8">
+        <nav class="hidden sm:flex items-center gap-7" aria-label="Accesos rápidos">
+          <a href="#proyectos" class="top-nav-link">Proyectos</a>
+          <a href="#sobre-mi" class="top-nav-link">Sobre mí</a>
+          <a href="mailto:giansacco.dev@gmail.com" class="hidden lg:inline-block top-email-link">giansacco.dev@.com</a>
+        </nav>
 
-        <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar tema"
-          class="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono font-medium text-slate-700 dark:text-slate-300 shadow-sm hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
-          <svg id="icon-sun" class="hidden h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="theme-toggle" type="button" aria-pressed="true" aria-label="Cambiar a tema claro"
+          class="inline-flex items-center gap-2 border border-neutral-500/30 px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider accent-control focus:outline-none">
+          <svg id="icon-sun" class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path
               d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
             </path>
           </svg>
 
-          <svg id="icon-moon" class="h-4 w-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg id="icon-moon" class="hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
 
-          <span id="theme-toggle-label">Light</span>
-        </button>
-
-        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"
-          aria-label="Abrir menú de navegación"
-          class="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 text-slate-700 dark:text-slate-300">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            aria-hidden="true">
-            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
+          <span id="theme-toggle-label">DARK</span>
         </button>
       </div>
-    </nav>
+    </header>
 
-    <!-- Mobile Navigation Panel -->
-    <div id="mobile-menu"
-      class="hidden md:hidden border-t border-slate-200/70 dark:border-slate-800/80 px-4 py-3 space-y-1">
-      <a href="#sobre-mi" class="nav-link block">Sobre mí</a>
-      <a href="#stack" class="nav-link block">Stack</a>
-      <a href="#proyectos" class="nav-link block">Proyectos</a>
-      <a href="#contacto" class="nav-link block">Contacto</a>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero Section -->
-    <section id="hero"
-      class="mx-auto flex min-h-[calc(100vh-4.25rem)] max-w-6xl items-center px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-      <div class="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        <!-- Presentation & CTAs -->
-        <div class="lg:col-span-7 space-y-6">
-          <div
-            class="inline-flex flex-wrap items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 px-3.5 py-1.5 shadow-sm backdrop-blur">
-            <span class="font-mono text-xs font-medium text-sky-600 dark:text-sky-400">~/portfolio</span>
-            <span class="font-mono text-xs text-slate-400">$</span>
-            <span class="font-mono text-xs text-slate-700 dark:text-slate-300">whoami</span>
-            <span class="mx-1 h-3 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true"></span>
-            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-              Disponible
-            </span>
-          </div>
-
-          <div class="space-y-3">
-            <h1
-              class="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl leading-[1.1]">
-              Hola, soy <span
-                class="bg-gradient-to-r from-sky-600 to-emerald-500 dark:from-sky-400 dark:to-emerald-400 bg-clip-text text-transparent">Gian</span>.
-              <span class="mt-2 block text-2xl font-bold text-slate-700 dark:text-slate-300 sm:text-3xl lg:text-4xl">
-                Full Stack Developer.
-              </span>
+    <main>
+      <!-- 01. Hero Section -->
+      <section id="hero" data-section-index="01"
+        class="mx-auto flex min-h-[calc(100vh-5.5rem)] max-w-6xl flex-col justify-center px-6 py-8 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-6 space-y-8">
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-medium tracking-tight leading-[1.12]">
+              <span class="block">Full Stack</span>
+              <span class="block">Software</span>
+              <span class="block">Developer</span>
             </h1>
 
-            <p class="max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
-              Desarrollo software de extremo a extremo: desde lógica de negocio, APIs y
-              automatización con <strong class="font-semibold text-slate-800 dark:text-slate-200">Python</strong>,
-              <strong class="font-semibold text-slate-800 dark:text-slate-200">Java</strong> y
-              <strong class="font-semibold text-slate-800 dark:text-slate-200">SQL</strong> hasta interfaces modernas y
-              rápidas.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#proyectos" class="btn-primary">
-              <span>Ver proyectos</span>
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"></path>
-              </svg>
-            </a>
-
-            <a href="#contacto" class="btn-secondary">
-              <span>Contactar</span>
-            </a>
-
-            <button type="button" data-copy-email="gian.dev@ejemplo.com" class="btn-secondary">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-              </svg>
-              <span data-copy-label>Copiar email</span>
-            </button>
-          </div>
-
-          <!-- Core Stack & Social -->
-          <div
-            class="pt-4 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-mono text-xs text-slate-500 mr-1">// core:</span>
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">Java</span>
-              <span class="tech-badge">SQL</span>
-              <span class="tech-badge">JavaScript</span>
-              <span class="tech-badge">Tailwind CSS</span>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <a href="https://github.com/GianSSource" target="_blank" rel="noopener noreferrer"
-                aria-label="GitHub de Gian"
-                class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z">
-                  </path>
-                </svg>
-              </a>
-              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Gian"
-                class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z">
-                  </path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Programming Nod (Interactive Code Window) -->
-        <div class="lg:col-span-5">
-          <div class="code-window rounded-2xl overflow-hidden">
-            <div
-              class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 px-4 py-3">
-              <div class="flex items-center gap-2">
-                <span class="h-3 w-3 rounded-full bg-rose-400/90" aria-hidden="true"></span>
-                <span class="h-3 w-3 rounded-full bg-amber-400/90" aria-hidden="true"></span>
-                <span class="h-3 w-3 rounded-full bg-emerald-400/90" aria-hidden="true"></span>
-                <span class="ml-2 font-mono text-xs text-slate-500 dark:text-slate-400">developer.js</span>
+            <!-- Signature Geometric Accent Frame -->
+            <div class="-ml-6 sm:-ml-10 lg:-ml-14 pl-6 sm:pl-10 lg:pl-14 max-w-md">
+              <div class="hero-accent-frame">
+                <div class="flex items-center gap-4 translate-x-6 sm:translate-x-10">
+                  <span class="hero-accent-line" aria-hidden="true"></span>
+                  <span class="hero-accent-tagline">GIAN · PYTHON · JAVA · SQL</span>
+                </div>
               </div>
+            </div>
 
-              <button id="run-code-btn" type="button" aria-expanded="false" aria-controls="terminal-output"
-                class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:border-sky-500/60 hover:text-sky-600 dark:hover:text-sky-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
-                <svg class="h-3 w-3 text-emerald-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8 5v14l11-7z"></path>
-                </svg>
-                <span data-run-label>Ejecutar</span>
+            <p class="max-w-md text-sm sm:text-base leading-relaxed text-muted-copy">
+              Desarrollo soluciones de software de extremo a extremo: APIs, lógica backend,
+              bases de datos relacionales e interfaces limpias.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#proyectos" class="btn-primary">Ver proyectos</a>
+              <button type="button" data-copy-email="giansacco.dev@gmail.com" class="btn-secondary">
+                <span data-copy-label>Copiar email</span>
               </button>
             </div>
+          </div>
 
-            <div class="code-body p-4 sm:p-5 overflow-x-auto">
-              <pre
-                class="code-lines font-mono text-xs sm:text-[13px] leading-relaxed"><code><span class="code-line"><span class="token-comment">// Perfil técnico en producción</span></span>
+          <!-- Right Atmospheric Code Column + Next Preview Card -->
+          <div class="lg:col-span-6 flex flex-col items-end gap-8">
+            <div class="hero-visual-blend w-full max-w-lg">
+              <div class="code-window overflow-hidden">
+                <div class="flex items-center justify-between border-b border-neutral-500/15 px-4 py-3">
+                  <div class="flex items-center gap-2 font-mono text-xs text-muted-copy">
+                    <span class="text-accent">&gt;_</span>
+                    <span>developer.js</span>
+                  </div>
+
+                  <button id="run-code-btn" type="button" aria-expanded="false" aria-controls="terminal-output"
+                    class="border border-neutral-500/30 px-2.5 py-1 font-mono text-[11px] font-medium accent-control focus:outline-none">
+                    <span data-run-label>Ejecutar</span>
+                  </button>
+                </div>
+
+                <div class="code-body p-4 sm:p-5 overflow-x-auto">
+                  <pre
+                    class="code-lines font-mono text-xs sm:text-[13px] leading-relaxed"><code><span class="code-line"><span class="token-comment">// Perfil técnico — Full Stack</span></span>
 <span class="code-line"><span class="token-keyword">const</span> <span class="token-prop">developer</span> <span class="token-punct">=</span> <span class="token-punct">{</span></span>
 <span class="code-line">  <span class="token-prop">name</span><span class="token-punct">:</span> <span class="token-string">"Gian"</span><span class="token-punct">,</span></span>
 <span class="code-line">  <span class="token-prop">role</span><span class="token-punct">:</span> <span class="token-string">"Full Stack Developer"</span><span class="token-punct">,</span></span>
 <span class="code-line">  <span class="token-prop">stack</span><span class="token-punct">:</span> <span class="token-punct">[</span><span class="token-string">"Python"</span><span class="token-punct">,</span> <span class="token-string">"Java"</span><span class="token-punct">,</span> <span class="token-string">"SQL"</span><span class="token-punct">,</span> <span class="token-string">"JS"</span><span class="token-punct">],</span></span>
-<span class="code-line">  <span class="token-prop">focus</span><span class="token-punct">:</span> <span class="token-punct">[</span><span class="token-string">"Backend"</span><span class="token-punct">,</span> <span class="token-string">"Datos"</span><span class="token-punct">,</span> <span class="token-string">"Frontend"</span><span class="token-punct">],</span></span>
-<span class="code-line">  <span class="token-prop">cleanCode</span><span class="token-punct">:</span> <span class="token-bool">true</span><span class="token-punct">,</span></span>
-<span class="code-line">  <span class="token-prop">build</span><span class="token-punct">:</span> <span class="token-punct">()</span> <span class="token-keyword">=&gt;</span> <span class="token-string">"Listo para crear"</span></span>
+<span class="code-line">  <span class="token-prop">focus</span><span class="token-punct">:</span> <span class="token-punct">[</span><span class="token-string">"Backend"</span><span class="token-punct">,</span> <span class="token-string">"Datos"</span><span class="token-punct">,</span> <span class="token-string">"UI"</span><span class="token-punct">],</span></span>
+<span class="code-line">  <span class="token-prop">cleanCode</span><span class="token-punct">:</span> <span class="token-bool">true</span></span>
 <span class="code-line"><span class="token-punct">};</span></span>
 <span class="code-line"></span>
-<span class="code-line"><span class="token-prop">console</span><span class="token-punct">.</span><span class="token-keyword">log</span><span class="token-punct">(</span><span class="token-prop">developer</span><span class="token-punct">.</span><span class="token-prop">build</span><span class="token-punct">());</span><span class="cursor-blink text-sky-500 ml-1" aria-hidden="true"></span></span></code></pre>
+<span class="code-line"><span class="token-prop">console</span><span class="token-punct">.</span><span class="token-keyword">log</span><span class="token-punct">(</span><span class="token-prop">developer</span><span class="token-punct">.</span><span class="token-prop">role</span><span class="token-punct">);</span><span class="cursor-blink ml-1" aria-hidden="true"></span></span></code></pre>
+                </div>
+
+                <div id="terminal-output"
+                  class="hidden border-t border-neutral-500/20 bg-neutral-950 px-4 py-3 font-mono text-xs text-neutral-200"
+                  aria-live="polite">
+                  <div class="flex items-center gap-2 text-neutral-400">
+                    <span class="text-accent">$</span>
+                    <span>node developer.js</span>
+                  </div>
+                  <div class="mt-1.5 text-accent">
+                    &gt; Full Stack Developer · Python | Java | SQL | Web
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div id="terminal-output"
-              class="hidden border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-950 px-4 py-3 font-mono text-xs text-slate-200"
-              aria-live="polite">
-              <div class="flex items-center gap-2 text-slate-400">
-                <span class="text-emerald-400">$</span>
-                <span>node developer.js</span>
+            <!-- Mini Preview Card -->
+            <a href="#proyectos" class="next-preview-card max-w-xs">
+              <div class="next-preview-thumb font-mono text-sm font-bold" aria-hidden="true">{ }</div>
+              <div class="pr-3">
+                <p class="font-mono text-[10px] tracking-[0.16em] uppercase text-neutral-400">Siguiente bloque</p>
+                <p class="text-xs font-medium leading-snug">Proyectos en Python, Java &amp; SQL</p>
               </div>
-              <div class="mt-1.5 flex items-center gap-2 text-emerald-400">
-                <span>&gt;</span>
-                <span>"Listo para crear" — Python · Java · SQL · Clean Architecture.</span>
-              </div>
-            </div>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- About Section -->
-    <section id="sobre-mi"
-      class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/80">
-      <div class="space-y-3 mb-10">
-        <span class="section-eyebrow">01 // sobre_mi</span>
-        <h2 class="section-title">Ingeniería de software de principio a fin</h2>
-        <p class="section-subtitle">
-          Mi enfoque combina la solidez del backend y el modelado de datos con interfaces claras.
-          Disfruto resolver problemas complejos construyendo sistemas mantenibles, seguros y fáciles de escalar.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <article class="surface-card p-6 space-y-3">
-          <span class="font-mono text-xs text-sky-600 dark:text-sky-400">01. Backend &amp; Lógica</span>
-          <h3 class="text-lg font-bold">Servicios robustos</h3>
-          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Desarrollo de APIs, automatización de procesos, scripts y aplicaciones orientadas a objetos con Python y
-            Java.
-          </p>
-        </article>
-
-        <article class="surface-card p-6 space-y-3">
-          <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400">02. Datos &amp; SQL</span>
-          <h3 class="text-lg font-bold">Persistencia eficiente</h3>
-          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Diseño de esquemas relacionales, consultas SQL optimizadas, integridad referencial y análisis estructurado
-            de datos.
-          </p>
-        </article>
-
-        <article class="surface-card p-6 space-y-3">
-          <span class="font-mono text-xs text-violet-600 dark:text-violet-400">03. Frontend &amp; UX</span>
-          <h3 class="text-lg font-bold">Interfaces claras</h3>
-          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Maquetación semántica con HTML5, CSS3, Tailwind CSS y JavaScript modular priorizando accesibilidad y
-            rendimiento.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Stack Section -->
-    <section id="stack"
-      class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/80">
-      <div class="space-y-3 mb-10">
-        <span class="section-eyebrow">02 // tech_stack</span>
-        <h2 class="section-title">Herramientas y tecnologías</h2>
-        <p class="section-subtitle">
-          Stack equilibrado entre lenguajes backend, gestión de bases de datos relacionales y tecnologías de interfaz.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="surface-card p-6 space-y-4">
-          <h3 class="font-mono text-sm font-semibold text-sky-600 dark:text-sky-400">Backend &amp; Lenguajes</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-badge">Python</span>
-            <span class="tech-badge">Java</span>
-            <span class="tech-badge">JavaScript (ES6+)</span>
-            <span class="tech-badge">POO</span>
-          </div>
-        </div>
-
-        <div class="surface-card p-6 space-y-4">
-          <h3 class="font-mono text-sm font-semibold text-emerald-600 dark:text-emerald-400">Datos &amp; SQL</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-badge">SQL</span>
-            <span class="tech-badge">PostgreSQL</span>
-            <span class="tech-badge">MySQL</span>
-            <span class="tech-badge">Modelado ER</span>
-          </div>
-        </div>
-
-        <div class="surface-card p-6 space-y-4">
-          <h3 class="font-mono text-sm font-semibold text-violet-600 dark:text-violet-400">Frontend &amp; UI</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-badge">HTML5</span>
-            <span class="tech-badge">CSS3</span>
-            <span class="tech-badge">Tailwind CSS</span>
-            <span class="tech-badge">Responsive Design</span>
-          </div>
-        </div>
-
-        <div class="surface-card p-6 space-y-4">
-          <h3 class="font-mono text-sm font-semibold text-amber-600 dark:text-amber-400">Flujo &amp; Arquitectura</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-badge">Git / GitHub</span>
-            <span class="tech-badge">APIs REST</span>
-            <span class="tech-badge">Clean Code</span>
-            <span class="tech-badge">CLI / Linux</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="proyectos"
-      class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/80">
-      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-10">
-        <div class="space-y-3">
-          <span class="section-eyebrow">03 // proyectos</span>
-          <h2 class="section-title">Proyectos destacados</h2>
+      <!-- 02. About Section -->
+      <section id="sobre-mi" data-section-index="02"
+        class="mx-auto max-w-6xl px-6 py-24 sm:px-10 lg:px-14 border-t border-neutral-500/15">
+        <div class="space-y-3 mb-12">
+          <span class="section-eyebrow">02 // sobre_mi</span>
+          <h2 class="section-title">Software de principio a fin</h2>
           <p class="section-subtitle">
-            Selección representativa de soluciones backend, manejo de datos y aplicaciones completas.
+            Combino la solidez del desarrollo backend y el modelado relacional con interfaces modernas y limpias,
+            construyendo sistemas mantenibles, seguros y preparados para escalar.
           </p>
         </div>
 
-        <!-- Category Filters -->
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos por categoría">
-          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn is-active">Todos</button>
-          <button type="button" data-filter="backend" aria-pressed="false" class="filter-btn">Backend / APIs</button>
-          <button type="button" data-filter="datos" aria-pressed="false" class="filter-btn">Datos / SQL</button>
-          <button type="button" data-filter="fullstack" aria-pressed="false" class="filter-btn">Full Stack</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <!-- Project 1 -->
-        <article class="surface-card p-6 flex flex-col justify-between gap-5" data-category="backend datos">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between font-mono text-xs text-slate-500">
-              <span>project_01</span>
-              <span class="text-sky-600 dark:text-sky-400">Java · SQL</span>
-            </div>
-            <h3 class="text-lg font-bold">Sistema de Gestión &amp; API REST</h3>
-            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Arquitectura por capas en Java con autenticación, control de inventario y persistencia relacional en SQL
-              con consultas optimizadas.
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <article class="surface-card p-6 space-y-3">
+            <span class="font-mono text-xs text-accent">01. Backend &amp; Lógica</span>
+            <h3 class="text-lg font-semibold">Servicios robustos</h3>
+            <p class="text-sm leading-relaxed text-muted-copy">
+              APIs REST, automatización de procesos, scripts y arquitectura orientada a objetos con Python y Java.
             </p>
-          </div>
-          <div class="space-y-4">
-            <div class="flex flex-wrap gap-1.5">
+          </article>
+
+          <article class="surface-card p-6 space-y-3">
+            <span class="font-mono text-xs text-accent">02. Datos &amp; SQL</span>
+            <h3 class="text-lg font-semibold">Persistencia eficiente</h3>
+            <p class="text-sm leading-relaxed text-muted-copy">
+              Diseño de esquemas relacionales, consultas SQL optimizadas e integridad de datos para entornos reales.
+            </p>
+          </article>
+
+          <article class="surface-card p-6 space-y-3">
+            <span class="font-mono text-xs text-accent">03. Frontend &amp; UI</span>
+            <h3 class="text-lg font-semibold">Interfaces claras</h3>
+            <p class="text-sm leading-relaxed text-muted-copy">
+              Maquetación semántica con HTML5, CSS3, Tailwind CSS y JavaScript modular priorizando rendimiento.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03. Stack Section -->
+      <section id="stack" data-section-index="03"
+        class="mx-auto max-w-6xl px-6 py-24 sm:px-10 lg:px-14 border-t border-neutral-500/15">
+        <div class="space-y-3 mb-12">
+          <span class="section-eyebrow">03 // tech_stack</span>
+          <h2 class="section-title">Herramientas y tecnologías</h2>
+          <p class="section-subtitle">
+            Stack equilibrado entre lenguajes backend, bases de datos relacionales y tecnologías de interfaz.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="surface-card p-6 space-y-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Backend &amp; Lenguajes
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-badge">Python</span>
               <span class="tech-badge">Java</span>
-              <span class="tech-badge">SQL</span>
-              <span class="tech-badge">REST API</span>
-            </div>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">
-              <span>Ver repositorio</span>
-              <span aria-hidden="true">-&gt;</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="surface-card p-6 flex flex-col justify-between gap-5" data-category="backend datos">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between font-mono text-xs text-slate-500">
-              <span>project_02</span>
-              <span class="text-emerald-600 dark:text-emerald-400">Python · SQL</span>
-            </div>
-            <h3 class="text-lg font-bold">Pipeline ETL &amp; Automatización</h3>
-            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Herramienta en Python para ingesta, limpieza y validación automática de registros con carga incremental
-              hacia base de datos SQL.
-            </p>
-          </div>
-          <div class="space-y-4">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">SQL</span>
-              <span class="tech-badge">CLI</span>
-            </div>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">
-              <span>Ver repositorio</span>
-              <span aria-hidden="true">-&gt;</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="surface-card p-6 flex flex-col justify-between gap-5" data-category="fullstack">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between font-mono text-xs text-slate-500">
-              <span>project_03</span>
-              <span class="text-violet-600 dark:text-violet-400">Full Stack</span>
-            </div>
-            <h3 class="text-lg font-bold">Panel Operativo &amp; Reportes</h3>
-            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Aplicación completa con backend Python, consultas SQL en tiempo real e interfaz responsiva construida con
-              JavaScript y Tailwind CSS.
-            </p>
-          </div>
-          <div class="space-y-4">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tech-badge">Python</span>
               <span class="tech-badge">JavaScript</span>
-              <span class="tech-badge">Tailwind CSS</span>
+              <span class="tech-badge">POO</span>
             </div>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">
-              <span>Ver repositorio</span>
-              <span aria-hidden="true">-&gt;</span>
-            </a>
           </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section id="contacto"
-      class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 border-t border-slate-200/70 dark:border-slate-800/80">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-5 space-y-4">
-          <span class="section-eyebrow">04 // contacto</span>
-          <h2 class="section-title">¿Construimos algo juntos?</h2>
-          <p class="section-subtitle">
-            Estoy abierto a oportunidades Full Stack, proyectos de desarrollo de software, automatización y backend.
-          </p>
+          <div class="surface-card p-6 space-y-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Datos &amp; SQL</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-badge">SQL</span>
+              <span class="tech-badge">PostgreSQL</span>
+              <span class="tech-badge">MySQL</span>
+              <span class="tech-badge">Modelado ER</span>
+            </div>
+          </div>
 
-          <div class="pt-2 space-y-3">
-            <div class="flex flex-wrap items-center gap-3">
-              <a href="mailto:gian.dev@ejemplo.com" class="btn-primary">Enviar correo</a>
-              <button type="button" data-copy-email="gian.dev@ejemplo.com" class="btn-secondary">
-                <span data-copy-label>gian.dev@ejemplo.com</span>
+          <div class="surface-card p-6 space-y-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Frontend &amp; UI</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-badge">HTML5</span>
+              <span class="tech-badge">CSS3</span>
+              <span class="tech-badge">Tailwind CSS</span>
+              <span class="tech-badge">Responsive</span>
+            </div>
+          </div>
+
+          <div class="surface-card p-6 space-y-4">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Flujo &amp; Arquitectura
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-badge">Git / GitHub</span>
+              <span class="tech-badge">APIs REST</span>
+              <span class="tech-badge">Clean Code</span>
+              <span class="tech-badge">CLI / Linux</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Projects Section -->
+      <section id="proyectos" data-section-index="04"
+        class="mx-auto max-w-6xl px-6 py-24 sm:px-10 lg:px-14 border-t border-neutral-500/15">
+        <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12">
+          <div class="space-y-3">
+            <span class="section-eyebrow">04 // proyectos</span>
+            <h2 class="section-title">Proyectos destacados</h2>
+            <p class="section-subtitle">
+              Selección de soluciones backend, procesamiento de datos y aplicaciones completas.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos por categoría">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-btn is-active">Todos</button>
+            <button type="button" data-filter="backend" aria-pressed="false" class="filter-btn">Backend</button>
+            <button type="button" data-filter="datos" aria-pressed="false" class="filter-btn">SQL / Datos</button>
+            <button type="button" data-filter="fullstack" aria-pressed="false" class="filter-btn">Full Stack</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="surface-card p-6 flex flex-col justify-between gap-6" data-category="backend datos">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-xs text-muted-copy">
+                <span>01 // JAVA · SQL</span>
+                <span class="text-accent">API</span>
+              </div>
+              <h3 class="text-lg font-semibold">Sistema de Gestión &amp; API REST</h3>
+              <p class="text-sm leading-relaxed text-muted-copy">
+                Arquitectura por capas en Java con autenticación, control de inventario y persistencia relacional en
+                SQL.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tech-badge">Java</span>
+                <span class="tech-badge">SQL</span>
+                <span class="tech-badge">REST</span>
+              </div>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent hover:underline">
+                <span>Ver código</span>
+                <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="surface-card p-6 flex flex-col justify-between gap-6" data-category="backend datos">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-xs text-muted-copy">
+                <span>02 // PYTHON · SQL</span>
+                <span class="text-accent">ETL</span>
+              </div>
+              <h3 class="text-lg font-semibold">Pipeline ETL &amp; Automatización</h3>
+              <p class="text-sm leading-relaxed text-muted-copy">
+                Herramienta en Python para ingesta, limpieza y validación automática de registros con carga hacia SQL.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">SQL</span>
+                <span class="tech-badge">CLI</span>
+              </div>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent hover:underline">
+                <span>Ver código</span>
+                <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="surface-card p-6 flex flex-col justify-between gap-6" data-category="fullstack">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-xs text-muted-copy">
+                <span>03 // FULL STACK</span>
+                <span class="text-accent">APP</span>
+              </div>
+              <h3 class="text-lg font-semibold">Panel Operativo &amp; Reportes</h3>
+              <p class="text-sm leading-relaxed text-muted-copy">
+                Aplicación completa con backend Python, consultas SQL en tiempo real e interfaz hecha con JavaScript y
+                Tailwind.
+              </p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">Tailwind</span>
+              </div>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent hover:underline">
+                <span>Ver código</span>
+                <span aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 05. Contact Section -->
+      <section id="contacto" data-section-index="05"
+        class="mx-auto max-w-6xl px-6 py-24 sm:px-10 lg:px-14 border-t border-neutral-500/15">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-5 space-y-5">
+            <span class="section-eyebrow">05 // contacto</span>
+            <h2 class="section-title">¿Construimos algo juntos?</h2>
+            <p class="section-subtitle">
+              Disponible para oportunidades Full Stack, desarrollo backend, arquitectura de datos y proyectos de
+              software.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="mailto:giansacco.dev@gmail.com" class="btn-primary">Enviar correo</a>
+              <button type="button" data-copy-email="giansacco.dev@gmail.com" class="btn-secondary">
+                <span data-copy-label>giansacco.dev@gmail.com</span>
               </button>
             </div>
           </div>
+
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="surface-card p-6 sm:p-8 space-y-4" novalidate>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div class="space-y-1.5">
+                  <label for="contact-name" class="form-label">Nombre</label>
+                  <input id="contact-name" name="name" type="text" required placeholder="Tu nombre"
+                    class="form-input" />
+                </div>
+                <div class="space-y-1.5">
+                  <label for="contact-email" class="form-label">Email</label>
+                  <input id="contact-email" name="email" type="email" required placeholder="tu@correo.com"
+                    class="form-input" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="contact-message" class="form-label">Mensaje</label>
+                <textarea id="contact-message" name="message" rows="4" required
+                  placeholder="Cuéntame sobre tu proyecto o equipo..." class="form-input"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
+                <p id="form-status" class="text-xs font-mono text-muted-copy" aria-live="polite">
+                  // respuesta habitual en &lt; 24h
+                </p>
+                <button type="submit" class="btn-primary">Enviar mensaje</button>
+              </div>
+            </form>
+          </div>
         </div>
+      </section>
+    </main>
 
-        <div class="lg:col-span-7">
-          <form id="contact-form" class="surface-card p-6 sm:p-8 space-y-4" novalidate>
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div class="space-y-1.5">
-                <label for="contact-name"
-                  class="block font-mono text-xs font-medium text-slate-600 dark:text-slate-300">Nombre</label>
-                <input id="contact-name" name="name" type="text" required placeholder="Tu nombre" class="form-input" />
-              </div>
-              <div class="space-y-1.5">
-                <label for="contact-email"
-                  class="block font-mono text-xs font-medium text-slate-600 dark:text-slate-300">Email</label>
-                <input id="contact-email" name="email" type="email" required placeholder="tu@correo.com"
-                  class="form-input" />
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="contact-message"
-                class="block font-mono text-xs font-medium text-slate-600 dark:text-slate-300">Mensaje</label>
-              <textarea id="contact-message" name="message" rows="4" required
-                placeholder="Cuéntame sobre tu proyecto o equipo..." class="form-input"></textarea>
-            </div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
-              <p id="form-status" class="text-xs font-mono text-slate-500" aria-live="polite">
-                // respuesta habitual en &lt; 24h
-              </p>
-              <button type="submit" class="btn-primary">Enviar mensaje</button>
-            </div>
-          </form>
+    <!-- Footer -->
+    <footer class="border-t border-neutral-500/15">
+      <div
+        class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-7 text-xs text-neutral-500 sm:flex-row sm:px-10 lg:px-14">
+        <p class="font-mono">&lt;G/&gt; — Gian · Full Stack Developer</p>
+        <div class="flex items-center gap-5">
+          <span>HTML5 · CSS3 · JavaScript · Tailwind CSS</span>
+          <a href="#hero" class="font-mono text-accent hover:underline">↑ Arriba</a>
         </div>
       </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-200/70 dark:border-slate-800/80">
-    <div
-      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:px-6 lg:px-8">
-      <p class="font-mono">&lt;gian.dev /&gt; — Full Stack Developer</p>
-      <div class="flex items-center gap-4">
-        <span>HTML5 · CSS3 · JavaScript · Tailwind CSS</span>
-        <a href="#hero" class="font-mono text-sky-600 dark:text-sky-400 hover:underline">↑ Arriba</a>
-      </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
 </body>
 

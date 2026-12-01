@@ -1,69 +1,71 @@
 /* ==========================================================================
-   Base styles, theme tokens & subtle developer grid background
+   Editorial Theme Tokens & Base Styles (Charcoal + Crimson Red Accent)
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  --bg-page: #f8fafc;
+  --bg-page: #f4f4f0;
+  --bg-rail: #e8e8e2;
   --bg-surface: #ffffff;
-  --bg-surface-muted: #f1f5f9;
-  --bg-code: #f1f5f9;
+  --bg-surface-muted: #ecece6;
+  --bg-code: #f6f6f2;
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-primary: #1a1a1a;
+  --text-secondary: #525252;
+  --text-muted: #737373;
 
-  --border-subtle: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --accent-primary: #0284c7;
-  --accent-secondary: #059669;
+  --accent-primary: rgb(170, 50, 41);
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(170, 50, 41, 0.14);
 
-  --grid-color: rgba(15, 23, 42, 0.045);
-  --accent-glow: rgba(14, 165, 233, 0.14);
-  --accent-glow-secondary: rgba(16, 185, 129, 0.11);
+  --border-subtle: rgba(26, 26, 26, 0.1);
+  --border-strong: rgba(26, 26, 26, 0.22);
+  --grid-color: rgba(26, 26, 26, 0.035);
 
-  /* Syntax highlighting tokens (Light theme) */
-  --token-comment: #64748b;
-  --token-keyword: #7c3aed;
-  --token-prop: #0369a1;
-  --token-string: #059669;
-  --token-bool: #d97706;
-  --token-punct: #475569;
+  /* Syntax tokens (Light) */
+  --token-comment: #737373;
+  --token-keyword: rgb(170, 50, 41);
+  --token-prop: #1d4ed8;
+  --token-string: #047857;
+  --token-bool: #b45309;
+  --token-punct: #525252;
 }
 
-html.dark {
+html.dark,
+html[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg-page: #090d16;
-  --bg-surface: #0f172a;
-  --bg-surface-muted: #1e293b;
-  --bg-code: #0b1120;
+  --bg-page: #222222;
+  --bg-rail: #2b2b2b;
+  --bg-surface: #292929;
+  --bg-surface-muted: #323232;
+  --bg-code: #1c1c1c;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #f5f5f5;
+  --text-secondary: #b5b5b5;
+  --text-muted: #808080;
 
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.24);
-  --accent-primary: #38bdf8;
-  --accent-secondary: #34d399;
+  --accent-primary: rgb(170, 50, 41);
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(170, 50, 41, 0.18);
 
-  --grid-color: rgba(148, 163, 184, 0.055);
-  --accent-glow: rgba(56, 189, 248, 0.14);
-  --accent-glow-secondary: rgba(52, 211, 153, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --grid-color: rgba(255, 255, 255, 0.025);
 
-  /* Syntax highlighting tokens (Dark theme) */
-  --token-comment: #64748b;
-  --token-keyword: #c084fc;
-  --token-prop: #38bdf8;
-  --token-string: #34d399;
+  /* Syntax tokens (Dark) */
+  --token-comment: #737373;
+  --token-keyword: #e06c62;
+  --token-prop: #e5e5e5;
+  --token-string: #a3e635;
   --token-bool: #fbbf24;
-  --token-punct: #94a3b8;
+  --token-punct: #8c8c8c;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-page);
 }
 
 body {
@@ -72,21 +74,17 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Subtle engineering grid background with radial fade */
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--accent-contrast);
+}
+
+/* Subtle architectural grid */
 .bg-dev-grid {
   background-image:
     linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 45%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 45%, transparent 100%);
-}
-
-/* Soft ambient glow behind hero */
-.hero-glow {
-  background:
-    radial-gradient(circle at 20% 25%, var(--accent-glow), transparent 55%),
-    radial-gradient(circle at 80% 55%, var(--accent-glow-secondary), transparent 50%);
+  background-size: 48px 48px;
 }
 
 @media (prefers-reduced-motion: reduce) {
