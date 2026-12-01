@@ -288,7 +288,59 @@ function initContactForm() {
   });
 }
 
+function initIntroCurtain() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (document.querySelector('.intro-curtain')) return;
+
+  const curtain = document.createElement('div');
+  curtain.className = 'intro-curtain';
+  curtain.setAttribute('aria-hidden', 'true');
+  curtain.innerHTML = `
+    <div class="intro-curtain__code">
+      <span><i>01</i><b>const</b> interface = {</span>
+      <span><i>02</i>  <em>clarity</em>: <strong>true</strong>,</span>
+      <span><i>03</i>  <em>ideas</em>: [<u>"design"</u>, <u>"build"</u>],</span>
+      <span><i>04</i>  <em>details</em>: <b>carefully</b></span>
+      <span><i>05</i>}; <b>return</b> <em>possibilities</em>;</span>
+    </div>
+    <span class="intro-curtain__glyphs">{ } &lt; / &gt; ; =&gt; _ 01 01</span>
+    <span class="intro-curtain__edge"></span>
+    <span class="intro-curtain__drip" style="--drop-x: 7%; --drop-delay: 0ms; --drop-size: 23px"></span>
+    <span class="intro-curtain__drip" style="--drop-x: 19%; --drop-delay: 100ms; --drop-size: 18px"></span>
+    <span class="intro-curtain__drip" style="--drop-x: 34%; --drop-delay: 40ms; --drop-size: 25px"></span>
+    <span class="intro-curtain__drip" style="--drop-x: 52%; --drop-delay: 160ms; --drop-size: 20px"></span>
+    <span class="intro-curtain__drip" style="--drop-x: 68%; --drop-delay: 70ms; --drop-size: 28px"></span>
+    <span class="intro-curtain__drip" style="--drop-x: 84%; --drop-delay: 130ms; --drop-size: 21px"></span>
+    <span class="intro-curtain__drip" style="--drop-x: 96%; --drop-delay: 20ms; --drop-size: 24px"></span>`;
+  document.body.append(curtain);
+
+  const splashLayer = document.createElement('div');
+  splashLayer.className = 'intro-splash-layer';
+  splashLayer.setAttribute('aria-hidden', 'true');
+  splashLayer.innerHTML = `
+    <span class="intro-curtain__splash" style="--splash-x: 7%; --splash-delay: 1260ms; --splash-width: 150px"></span>
+    <span class="intro-curtain__splash" style="--splash-x: 19%; --splash-delay: 1360ms; --splash-width: 118px"></span>
+    <span class="intro-curtain__splash" style="--splash-x: 34%; --splash-delay: 1300ms; --splash-width: 170px"></span>
+    <span class="intro-curtain__splash" style="--splash-x: 52%; --splash-delay: 1420ms; --splash-width: 125px"></span>
+    <span class="intro-curtain__splash" style="--splash-x: 68%; --splash-delay: 1330ms; --splash-width: 185px"></span>
+    <span class="intro-curtain__splash" style="--splash-x: 84%; --splash-delay: 1390ms; --splash-width: 135px"></span>
+    <span class="intro-curtain__splash" style="--splash-x: 96%; --splash-delay: 1280ms; --splash-width: 115px"></span>`;
+  document.body.append(splashLayer);
+
+  window.setTimeout(() => {
+    requestAnimationFrame(() => curtain.classList.add('is-leaving'));
+  }, 420);
+  curtain.addEventListener('transitionend', (event) => {
+    if (event.target === curtain && event.propertyName === 'transform') {
+      window.setTimeout(() => curtain.remove(), 250);
+    }
+  });
+  window.setTimeout(() => curtain.remove(), 3000);
+  window.setTimeout(() => splashLayer.remove(), 2400);
+}
+
 function initPortfolio() {
+  initIntroCurtain();
   initTheme();
   initNavigationDrawer();
   initSectionCounter();
