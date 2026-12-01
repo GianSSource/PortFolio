@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Base styles, theme tokens & subtle developer grid background
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1f5f9;
+  --bg-code: #f1f5f9;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --accent-primary: #0284c7;
+  --accent-secondary: #059669;
+
+  --grid-color: rgba(15, 23, 42, 0.045);
+  --accent-glow: rgba(14, 165, 233, 0.14);
+  --accent-glow-secondary: rgba(16, 185, 129, 0.11);
+
+  /* Syntax highlighting tokens (Light theme) */
+  --token-comment: #64748b;
+  --token-keyword: #7c3aed;
+  --token-prop: #0369a1;
+  --token-string: #059669;
+  --token-bool: #d97706;
+  --token-punct: #475569;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --bg-page: #090d16;
+  --bg-surface: #0f172a;
+  --bg-surface-muted: #1e293b;
+  --bg-code: #0b1120;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --accent-primary: #38bdf8;
+  --accent-secondary: #34d399;
+
+  --grid-color: rgba(148, 163, 184, 0.055);
+  --accent-glow: rgba(56, 189, 248, 0.14);
+  --accent-glow-secondary: rgba(52, 211, 153, 0.1);
+
+  /* Syntax highlighting tokens (Dark theme) */
+  --token-comment: #64748b;
+  --token-keyword: #c084fc;
+  --token-prop: #38bdf8;
+  --token-string: #34d399;
+  --token-bool: #fbbf24;
+  --token-punct: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Subtle engineering grid background with radial fade */
+.bg-dev-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 45%, transparent 100%);
+}
+
+/* Soft ambient glow behind hero */
+.hero-glow {
+  background:
+    radial-gradient(circle at 20% 25%, var(--accent-glow), transparent 55%),
+    radial-gradient(circle at 80% 55%, var(--accent-glow-secondary), transparent 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
